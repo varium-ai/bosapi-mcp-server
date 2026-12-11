@@ -50,14 +50,14 @@ Coding agents (`Claude Code`, `Cursor`, `Windsurf`, `VS Code Copilot`, `Cline`) 
 
 ```bash
 # Offline prompt-security & multi-protocol request builder (zero env needed):
-claude mcp add bosapi -- npx -y bosapi-mcp-server
+claude mcp add bosapi -- npx -y github:varium-ai/bosapi-mcp-server
 
 # Or connect to your self-hosted BOS API gateway for health, quota & security-event inspection:
 claude mcp add bosapi \
   -e BOSAPI_BASE_URL=https://ai-gateway.internal.example \
   -e BOSAPI_API_KEY=bos_your_team_key \
   -e BOSAPI_ADMIN_API_KEY=bos_your_admin_key \
-  -- npx -y bosapi-mcp-server
+  -- npx -y github:varium-ai/bosapi-mcp-server
 ```
 
 ### 2. Claude Desktop / Cursor / Windsurf / VS Code (`mcpServers` JSON)
@@ -69,7 +69,7 @@ Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
   "mcpServers": {
     "bosapi": {
       "command": "npx",
-      "args": ["-y", "bosapi-mcp-server"],
+      "args": ["-y", "github:varium-ai/bosapi-mcp-server"],
       "env": {
         "BOSAPI_BASE_URL": "https://ai-gateway.internal.example",
         "BOSAPI_API_KEY": "bos_your_team_key",
@@ -82,16 +82,12 @@ Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 *(Leave `env` empty `{}` if you only need offline `scan_prompt_security` and `build_gateway_request`.)*
 
-### 3. Docker (`stdio`, Non-Root `node:22-alpine`)
+### 3. Docker / GHCR (`stdio`, Multi-Arch Non-Root `node:22-alpine`)
 
 ```bash
-git clone https://github.com/varium-ai/bosapi-mcp-server.git
-cd bosapi-mcp-server
-docker build -t bosapi-mcp-server .
-
 docker run -i --rm \
   -e BOSAPI_BASE_URL=https://ai-gateway.internal.example \
-  bosapi-mcp-server
+  ghcr.io/varium-ai/bosapi-mcp-server:latest
 ```
 
 ---

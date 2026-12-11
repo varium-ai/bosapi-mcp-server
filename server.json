@@ -9,12 +9,11 @@
     "source": "github",
     "id": "1492145858"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "bosapi-mcp-server",
-      "version": "0.1.0",
+      "registryType": "oci",
+      "identifier": "ghcr.io/varium-ai/bosapi-mcp-server:0.1.1",
       "transport": {
         "type": "stdio"
       },

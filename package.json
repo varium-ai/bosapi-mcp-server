@@ -1,7 +1,7 @@
 {
   "name": "bosapi-mcp-server",
   "mcpName": "io.github.varium-ai/bosapi-mcp-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official Model Context Protocol (MCP) server for BOS API — offline prompt-injection & secret-redaction guardrails plus health, team-key quota, and security-event inspection for self-hosted AI gateways.",
   "type": "module",
   "main": "./src/server.mjs",

@@ -10,7 +10,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'bosapi-mcp-server',
-  version: '0.1.0',
+  version: '0.1.1',
 };
 
 const SUPPORTED_PROTOCOLS = ['2025-03-26', '2024-11-05'];
