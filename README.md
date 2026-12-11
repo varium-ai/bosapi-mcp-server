@@ -50,17 +50,17 @@ Coding agents (`Claude Code`, `Cursor`, `Windsurf`, `VS Code Copilot`, `Cline`) 
 
 ```bash
 # Offline prompt-security & multi-protocol request builder (zero env needed):
-claude mcp add bosapi -- npx -y github:varium-ai/bosapi-mcp-server
+claude mcp add bosapi -- npx -y bosapi-mcp-server
 
 # Or connect to your self-hosted BOS API gateway for health, quota & security-event inspection:
 claude mcp add bosapi \
   -e BOSAPI_BASE_URL=https://ai-gateway.internal.example \
   -e BOSAPI_API_KEY=bos_your_team_key \
   -e BOSAPI_ADMIN_API_KEY=bos_your_admin_key \
-  -- npx -y github:varium-ai/bosapi-mcp-server
+  -- npx -y bosapi-mcp-server
 ```
 
-### 2. Claude Desktop / Cursor / Windsurf (`mcpServers` JSON)
+### 2. Claude Desktop / Cursor / Windsurf / VS Code (`mcpServers` JSON)
 
 Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
@@ -69,7 +69,7 @@ Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
   "mcpServers": {
     "bosapi": {
       "command": "npx",
-      "args": ["-y", "github:varium-ai/bosapi-mcp-server"],
+      "args": ["-y", "bosapi-mcp-server"],
       "env": {
         "BOSAPI_BASE_URL": "https://ai-gateway.internal.example",
         "BOSAPI_API_KEY": "bos_your_team_key",

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.varium-ai/bosapi-mcp-server",
+  "title": "BOS API MCP Server",
+  "description": "Offline prompt-injection & secret-redaction checks plus self-hosted BOS API gateway inspection.",
+  "websiteUrl": "https://bosapi.net",
+  "repository": {
+    "url": "https://github.com/varium-ai/bosapi-mcp-server",
+    "source": "github",
+    "id": "1492145858"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "bosapi-mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BOSAPI_BASE_URL",
+          "description": "Optional origin URL of your self-hosted BOS API gateway (not needed for offline security tools).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "BOSAPI_API_KEY",
+          "description": "Optional scoped BOS API team key (bos_...) for listing authorized models during readiness checks.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "BOSAPI_ADMIN_API_KEY",
+          "description": "Optional read-only BOS API administrator key for querying masked team quotas and security events.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
