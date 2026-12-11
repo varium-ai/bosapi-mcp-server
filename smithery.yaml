@@ -1,0 +1,24 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      bosapiBaseUrl:
+        type: string
+        description: Optional self-hosted BOS API gateway URL (e.g. https://gateway.internal.example). Leave unset to use offline prompt-security and multi-protocol request-builder tools.
+      bosapiApiKey:
+        type: string
+        description: Optional BOS API team gateway key (bos_...) for listing authorized models during readiness checks.
+      bosapiAdminApiKey:
+        type: string
+        description: Optional BOS API administrator API key for read-only inspection of masked team quotas and security audit events.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/bosapi-mcp-server.mjs'],
+      env: {
+        ...(config.bosapiBaseUrl ? { BOSAPI_BASE_URL: config.bosapiBaseUrl } : {}),
+        ...(config.bosapiApiKey ? { BOSAPI_API_KEY: config.bosapiApiKey } : {}),
+        ...(config.bosapiAdminApiKey ? { BOSAPI_ADMIN_API_KEY: config.bosapiAdminApiKey } : {})
+      }
+    })

@@ -1,0 +1,49 @@
+{
+  "name": "bosapi-mcp-server",
+  "version": "0.1.0",
+  "description": "Official Model Context Protocol (MCP) server for BOS API — offline prompt-injection & secret-redaction guardrails plus health, team-key quota, and security-event inspection for self-hosted AI gateways.",
+  "type": "module",
+  "main": "./src/server.mjs",
+  "bin": {
+    "bosapi-mcp-server": "./bin/bosapi-mcp-server.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "glama.json",
+    "smithery.yaml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/bosapi-mcp-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "bosapi",
+    "ai-gateway",
+    "ai-security",
+    "prompt-injection",
+    "secret-redaction",
+    "claude-code",
+    "codex",
+    "cursor",
+    "llmops"
+  ],
+  "author": "Varium AI (https://bosapi.net)",
+  "license": "MIT",
+  "homepage": "https://bosapi.net",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/varium-ai/bosapi-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/varium-ai/bosapi-mcp-server/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
